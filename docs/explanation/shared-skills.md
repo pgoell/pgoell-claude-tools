@@ -14,11 +14,13 @@ Each skill lives once, at `plugins/<plugin>/skills/<skill>/SKILL.md`. Claude Cod
 
 What differs between runtimes is the metadata that tells each one a plugin exists:
 
-| Runtime     | Marketplace file                   | Per-plugin manifest                         |
-| ----------- | ---------------------------------- | ------------------------------------------- |
-| Claude Code | `.claude-plugin/marketplace.json`  | `plugins/<name>/.claude-plugin/plugin.json` |
-| Codex       | `.agents/plugins/marketplace.json` | `plugins/<name>/.codex-plugin/plugin.json`  |
-| Cursor      | `.cursor-plugin/marketplace.json`  | `plugins/<name>/.cursor-plugin/plugin.json` |
+| Runtime     | Marketplace or package file        | Per-plugin manifest                                |
+| ----------- | ---------------------------------- | -------------------------------------------------- |
+| Claude Code | `.claude-plugin/marketplace.json`  | `plugins/<name>/.claude-plugin/plugin.json`        |
+| Codex       | `.agents/plugins/marketplace.json` | `plugins/<name>/.codex-plugin/plugin.json`         |
+| Cursor      | `.cursor-plugin/marketplace.json`  | `plugins/<name>/.cursor-plugin/plugin.json`        |
+| Pi          | `package.json`                     | (skills discovered via `pi.skills` or `./skills/`) |
+| Antigravity | `.agents/plugins.json`             | `plugins/<name>/.antigravity-plugin/plugin.json`   |
 
 The Codex manifest points at the shared folder with `"skills": "./skills/"`. Where a skill uses a tool that differs between runtimes, such as the subagent tool, the skill body carries a short mapping table instead of forking into two files.
 

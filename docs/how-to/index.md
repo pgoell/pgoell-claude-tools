@@ -3,6 +3,8 @@
 Recipes for jobs you already know you need. Each one assumes you have added the marketplace; if you have not, start with [Getting started](/tutorials/getting-started.md). Plugins not listed here need nothing beyond install.
 
 - [Install in Cursor](/how-to/install-in-cursor.md): install plugins from the Cursor Marketplace, a team marketplace, or a local copy
+- [Install in Pi](/how-to/install-in-pi.md): install the repository as a Pi package, or install a single plugin locally
+- [Install in Antigravity](/how-to/install-in-antigravity.md): install plugins via `agy plugin install` or workspace discovery
 - [Install with the skills CLI](/how-to/install-with-skills-cli.md): `npx skills` or `bunx skills` for Codex, Cursor, OpenCode and about 80 other agents
 - [Update plugins](/how-to/update-plugins.md): pull new plugin versions into Claude Code, Codex or Cursor
 - [Set up the atlassian plugin](/how-to/set-up-atlassian.md): an API token for Jira and Confluence, and the optional Atlassian CLI

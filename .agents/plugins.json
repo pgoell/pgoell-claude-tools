@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "path": "plugins",
+      "exclude": [
+        "deprecated",
+        "guards",
+        "issue-loop",
+        "prose-styles",
+        "session-title"
+      ]
+    }
+  ]
+}

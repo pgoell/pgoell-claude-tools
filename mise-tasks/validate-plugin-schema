@@ -84,8 +84,11 @@ else
   echo "✓ no skill sets disable-model-invocation"
 fi
 
-# The Cursor manifests are generated from the two above; fail on drift.
+# The Cursor and Antigravity manifests are generated from the two above; fail on drift.
 if ! mise-tasks/sync-cursor-manifests --check; then
+  status=1
+fi
+if ! mise-tasks/sync-antigravity-manifests --check; then
   status=1
 fi
 
