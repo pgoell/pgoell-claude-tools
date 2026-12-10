@@ -1,0 +1,11 @@
+{
+  "name": "writing",
+  "displayName": "Writing",
+  "version": "3.2.1",
+  "description": "Ghostwrite pieces from the owner's own facts, or get coached to write them yourself.",
+  "author": {
+    "name": "Pascal Göllner"
+  },
+  "homepage": "https://github.com/pgoell/pgoell-claude-tools/tree/master/plugins/writing",
+  "repository": "https://github.com/pgoell/pgoell-claude-tools"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "critique",
+  "displayName": "Critique",
+  "version": "0.1.7",
+  "description": "Critique ideas, plans, and decisions through independent thinking frames, one fresh subagent each, to counter agreeable answers.",
+  "author": {
+    "name": "Pascal Göllner"
+  },
+  "homepage": "https://github.com/pgoell/pgoell-claude-tools/tree/master/plugins/critique",
+  "repository": "https://github.com/pgoell/pgoell-claude-tools"
+}

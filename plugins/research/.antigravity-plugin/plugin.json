@@ -1,0 +1,11 @@
+{
+  "name": "research",
+  "displayName": "Research",
+  "version": "2.6.8",
+  "description": "Research complex topics and produce sourced reports.",
+  "author": {
+    "name": "Pascal Göllner"
+  },
+  "homepage": "https://github.com/pgoell/pgoell-claude-tools/tree/master/plugins/research",
+  "repository": "https://github.com/pgoell/pgoell-claude-tools"
+}

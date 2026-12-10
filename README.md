@@ -1,6 +1,6 @@
 # pgoell-claude-tools
 
-A plugin marketplace for Claude Code, Codex and Cursor. Its plugins ship skills, output styles and hooks. Each skill lives in one directory that all three runtimes share, so no skill is copied per runtime. The marketplace lists 28 plugins: 21 kept in this repository, 6 tracked from upstream repositories, and the `deprecated` archive of superseded skills, which the count includes.
+A plugin marketplace for Claude Code, Codex, Cursor, Pi and Antigravity. Its plugins ship skills, output styles and hooks. Each skill lives in one directory that all runtimes share, so no skill is copied per runtime. The marketplace lists 28 plugins: 21 kept in this repository, 6 tracked from upstream repositories, and the `deprecated` archive of superseded skills, which the count includes.
 
 ## Install
 
@@ -24,6 +24,22 @@ codex
 ### Cursor
 
 Import the repository as a team marketplace or copy a plugin folder; see [Install in Cursor](docs/how-to/install-in-cursor.md).
+
+### Pi
+
+```
+pi install git:github.com/pgoell/pgoell-claude-tools
+```
+
+Or install one plugin from a local clone with `pi install ./plugins/<plugin>`. See [Install in Pi](docs/how-to/install-in-pi.md).
+
+### Antigravity
+
+```
+agy plugin install https://github.com/pgoell/pgoell-claude-tools/tree/master/plugins/<plugin>
+```
+
+Or clone the repository and open it as a workspace (`.agents/plugins.json` registers the plugins automatically). See [Install in Antigravity](docs/how-to/install-in-antigravity.md).
 
 ### Other agents, with npx or bun
 

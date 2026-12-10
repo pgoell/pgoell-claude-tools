@@ -1,0 +1,11 @@
+{
+  "name": "diagrams",
+  "displayName": "Diagrams",
+  "version": "0.1.7",
+  "description": "Draw validated, themeable architecture, workflow, sequence, data-flow, and lifecycle diagrams as interactive HTML",
+  "author": {
+    "name": "Pascal Göllner"
+  },
+  "homepage": "https://github.com/pgoell/pgoell-claude-tools/tree/master/plugins/diagrams",
+  "repository": "https://github.com/pgoell/pgoell-claude-tools"
+}

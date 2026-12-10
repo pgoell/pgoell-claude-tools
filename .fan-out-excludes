@@ -4,6 +4,8 @@
 
 # one folder per marketplace entry
 plugins
+# one file per how-to guide, a list by design
+docs/how-to
 # one page per marketplace entry
 docs/reference/plugins
 # one file per docs change, by design (docs/log.md)
