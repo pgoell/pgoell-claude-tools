@@ -1,6 +1,6 @@
 pstack, mirrored from https://github.com/cursor/plugins
 Path: harness/pstack/claude-code (generated upstream from pstack/)
-Commit: 7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9
+Commit: 4501e28d1c34b53c9feb6f7490637feef4e6b46a
 License: MIT, Copyright (c) 2026 Lauren Tan (see LICENSE, copied verbatim)
 
 Every file in this folder except .codex-plugin/, .cursor-plugin/ and this

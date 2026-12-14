@@ -102,7 +102,7 @@ One line per plugin: name, version, skills. Descriptions live in `docs/reference
 - `vercel` upstream: `react-best-practices`, `composition-patterns`, `react-view-transitions`, `react-native-skills`, `web-design-guidelines`, and 4 more (Claude Code only)
 - `unslop` upstream: `unslop` (Claude Code only)
 - `evals` upstream: `evals-start`, `eval-audit`, `error-discovery`, and 6 more
-- `pstack` 0.15.46 (mirror): `poteto-mode`, `no-comments`, and 56 more
+- `pstack` 0.15.51 (mirror): `poteto-mode`, `no-comments`, and 56 more
 - `deprecated` 0.5.1: frozen archive of 24 superseded skills (`crafting-presentations`, `autopilot`, `copilot`, `writing`, `frontend-design`, the 12 former `workbench` skills, and more; see `docs/reference/plugins/deprecated.md`)
 
 ## How to Develop a New Skill
