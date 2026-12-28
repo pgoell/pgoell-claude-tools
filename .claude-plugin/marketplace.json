@@ -179,7 +179,7 @@
       "name": "pstack",
       "source": "./plugins/pstack",
       "description": "Lauren Tan's agent workflow skills, mirrored from Cursor's plugin repo: poteto-mode playbooks, no-comments with the Comment Sicko subagent, architect, interrogate, tdd, and 24 principle skills. Most run as slash commands only.",
-      "version": "0.15.46"
+      "version": "0.15.51"
     },
     {
       "name": "deprecated",
