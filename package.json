@@ -14,7 +14,6 @@
   "pi": {
     "skills": [
       "./plugins/*/skills",
-      "!plugins/deprecated/**",
       "!plugins/issue-loop/**"
     ]
   }

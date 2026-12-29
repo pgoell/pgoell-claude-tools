@@ -34,7 +34,7 @@ A plugin stays out of a runtime's marketplace when it would not work there. Four
 - **It ships output styles.** `prose-styles` has no skills, only Claude Code output styles. Codex and Cursor have no output-style mechanism.
 - **It ships Claude Code hooks.** `guards` and `session-title` use Claude Code's hook format. Neither has a port to another runtime's hooks.
 
-Two more gaps have other causes. Cursor leaves out `deprecated`, a frozen archive. The upstream plugins (`ponytail`, `emil`, `taste-skill`, `vercel`, `unslop`, `evals`) have no local folder to hold a Cursor manifest, and only `ponytail`, `taste-skill` and `evals` are registered for Codex. [Runtimes](/reference/runtimes.md) lists every plugin against every runtime.
+The upstream plugins (`ponytail`, `emil`, `taste-skill`, `vercel`, `unslop`, `evals`) have no local folder to hold a Cursor manifest, and only `ponytail`, `taste-skill` and `evals` are registered for Codex. [Runtimes](/reference/runtimes.md) lists every plugin against every runtime.
 
 A plugin left out of a marketplace still keeps its `.codex-plugin/plugin.json`, because the version check in CI needs one for every local plugin.
 
@@ -56,7 +56,7 @@ Cursor reads `.cursor-plugin/marketplace.json` at the repo root and `plugins/<na
 
 Cursor's `plugin.schema.json` rejects unknown fields, so the generator gains a field only when that schema lists it. Cursor-only fields per plugin live in the task's `extra_for` function. No plugin uses it now; its one use, a Cursor-format hooks file for `workbench`, left with that plugin in 2026-10.
 
-The task's `EXCLUDE` list keeps five plugins out of Cursor: `deprecated` (a frozen archive), `prose-styles` (output styles have no Cursor equivalent), `guards` (its Claude Code `PreToolUse` hook needs a `beforeShellExecution` port), `session-title` (sets a Claude Code session title), and `issue-loop` (drives Claude Code sessions). Upstream-URL entries are skipped because they have no local folder.
+The task's `EXCLUDE` list keeps four plugins out of Cursor: `prose-styles` (output styles have no Cursor equivalent), `guards` (its Claude Code `PreToolUse` hook needs a `beforeShellExecution` port), `session-title` (sets a Claude Code session title), and `issue-loop` (drives Claude Code sessions). Upstream-URL entries are skipped because they have no local folder.
 
 After any manifest change, run `mise run sync-cursor-manifests`. `validate-plugin-schema` runs it with `--check` and fails on drift, and the `validate-cursor-plugins` CI job runs Cursor's own validator from `.github/cursor-validate/`.
 

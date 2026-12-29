@@ -16,8 +16,6 @@ Gmail and Calendar both sit under `google-workspace`; Jira and Confluence both s
 
 The `presentations` plugin follows the product-family rule. Its six skills (`designing-presentations`, `building-pptx-decks`, `creating-presentations`, `editing-presentations`, `exporting-presentations-to-pptx`, `extracting-presets`) are life-cycle phases of one product, a presentation, split so each phase triggers on its own.
 
-Terminal skills that depend on local Unix tools belong in the `terminal` plugin, so Windows users can skip them unless they use WSL.
-
 ## Model invocation and short descriptions
 
 Every model-invoked skill's description loads into every request. A skill audit on 2026-10-19 (against Matt Pocock's talk "Building Great Agent Skills: The Missing Manual") counted 46 live descriptions at 15,143 characters, none of them user-only, and 13 over 500 characters. Seven skills only ever start from the user or from cron, so their descriptions paid that cost for nothing: `insights:activity`, `insights:apply`, `insights:digest`, `news:edition`, `news:tune`, `issue-loop:running-the-loop` and `workbench:pilot` (issues #158 and #159). They then set `disable-model-invocation: true` and carried one plain sentence for the human. The advice for it lived in `creating-skills` (`references/writing-great-skills.md`).
@@ -54,7 +52,7 @@ No plugin holds this shape now. `databricks` held it from PR #53 until 0.3.0. It
 
 A skill that is a thin variant of another in the same plugin may share the original's `references/` instead of copying them, by pointing every path at `../<sibling-skill>/references/<file>.md`.
 
-The first case was `workbench:copilot`, the human-in-the-loop variant of `workbench:autopilot` (steps 2 brainstorm and 3 spec stayed human-driven; steps 1 and 4 to 9 stayed autonomous). It shipped only `SKILL.md` and read autopilot's six shared docs (`profile-schema`, `example-project-profile`, `invariants`, `required-skills`, `claude-code-adapter`, `codex-adapter`) and the same `.workbench/autopilot.md` profile. Both retired into `workbench:pilot` at workbench 1.0.0, and pilot itself into the archive in 2026-10 (see [The deprecated archive](/explanation/the-deprecated-archive.md)), so this case no longer exists live.
+The first case was `workbench:copilot`, the human-in-the-loop variant of `workbench:autopilot` (steps 2 brainstorm and 3 spec stayed human-driven; steps 1 and 4 to 9 stayed autonomous). It shipped only `SKILL.md` and read autopilot's six shared docs (`profile-schema`, `example-project-profile`, `invariants`, `required-skills`, `claude-code-adapter`, `codex-adapter`) and the same `.workbench/autopilot.md` profile. Both retired into `workbench:pilot` at workbench 1.0.0, and pilot itself retired in 2026-10, so this case no longer exists live.
 
 One constraint makes it work: every shared path in the variant's `SKILL.md` carries the `../<sibling>/references/` prefix, because a bare `references/...` resolves against the variant's own folder. The variant may still ship its own `references/` for what it does not share; copilot shipped none, but the live case below does. Prefer a self-contained orchestration `SKILL.md` that runs on one read over a thin redirect to the sibling's `SKILL.md`: a redirect hides the content behind a cross-reference and breaks when the sibling renumbers its steps. Share only when the docs are truly the same infrastructure used the same way; copy into the variant only what must differ.
 

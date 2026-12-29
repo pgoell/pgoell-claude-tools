@@ -6,10 +6,7 @@ One page per plugin in the marketplace, in marketplace order. Each page names th
 - [google-workspace](/reference/plugins/google-workspace.md): Gmail and Calendar through the `gws` CLI
 - [research](/reference/plugins/research.md): research a topic and write a sourced report
 - [writing](/reference/plugins/writing.md): a ghostwriter that drafts for you and a coach that teaches you to write
-- [runtime-bridge](/reference/plugins/runtime-bridge.md): align Claude Code and Codex project files
 - [agent-system-management](/reference/plugins/agent-system-management.md): audit instruction files, capture session learnings, build skills
-- [terminal](/reference/plugins/terminal.md): drive interactive terminal programs through tmux
-- [playground](/reference/plugins/playground.md): single-file HTML playgrounds with controls and live preview
 - [databricks](/reference/plugins/databricks.md): Databricks CLI work and live docs lookups
 - [learning](/reference/plugins/learning.md): adaptive teaching, concept rebuilding and practice with durable records
 - [critique](/reference/plugins/critique.md): critique an idea from several independent angles
@@ -29,4 +26,3 @@ One page per plugin in the marketplace, in marketplace order. Each page names th
 - [evals](/reference/plugins/evals.md): product evals from trace review to judge validation, tracked from upstream
 - [pstack](/reference/plugins/pstack.md): Lauren Tan's agent workflow skills, mirrored from upstream
 - [taste-skill](/reference/plugins/taste-skill.md): frontend design against generic UI, tracked from upstream
-- [deprecated](/reference/plugins/deprecated.md): the frozen archive of superseded skills

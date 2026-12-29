@@ -28,24 +28,9 @@
       "description": "Ghostwrite pieces from the owner's own facts, or get coached to write them yourself."
     },
     {
-      "name": "runtime-bridge",
-      "source": "./plugins/runtime-bridge",
-      "description": "Align Claude Code and Codex project configuration."
-    },
-    {
       "name": "agent-system-management",
       "source": "./plugins/agent-system-management",
       "description": "Audit AGENTS.md / CLAUDE.md, capture session learnings, and create Claude Code, Codex and Cursor skills."
-    },
-    {
-      "name": "terminal",
-      "source": "./plugins/terminal",
-      "description": "Control interactive terminal programs through tmux."
-    },
-    {
-      "name": "playground",
-      "source": "./plugins/playground",
-      "description": "Generate interactive single-file HTML playgrounds with controls, live preview, and copy-out prompt for two-way feedback with the model."
     },
     {
       "name": "databricks",
