@@ -5,12 +5,6 @@
   },
   "plugins": [
     {
-      "name": "atlassian",
-      "source": "./plugins/atlassian",
-      "description": "Use Jira and Confluence from agent workflows.",
-      "version": "2.0.12"
-    },
-    {
       "name": "google-workspace",
       "source": "./plugins/google-workspace",
       "description": "Use Gmail and Calendar through gws.",
@@ -33,12 +27,6 @@
       "source": "./plugins/agent-system-management",
       "description": "Audit AGENTS.md / CLAUDE.md, capture session learnings, and create Claude Code, Codex and Cursor skills.",
       "version": "0.7.17"
-    },
-    {
-      "name": "databricks",
-      "source": "./plugins/databricks",
-      "description": "Databricks skills: databricks-core (CLI, auth, profiles, ported from databricks/databricks-agent-skills) and databricks-docs (live docs.databricks.com lookups via WebFetch).",
-      "version": "0.3.6"
     },
     {
       "name": "learning",

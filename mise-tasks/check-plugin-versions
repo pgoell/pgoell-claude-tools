@@ -87,7 +87,7 @@ for name in $changed_plugins; do
   fi
 
   # Site 2: .claude-plugin/plugin.json: only checked when this file already
-  # declares a version. Some plugins (atlassian, google-workspace) omit it
+  # declares a version. Some plugins (google-workspace) omit it
   # and read their version from marketplace.json instead; that's exempt here.
   claude_manifest="plugins/$name/.claude-plugin/plugin.json"
   head_claude_json="$(git show "HEAD:$claude_manifest" 2>/dev/null || true)"

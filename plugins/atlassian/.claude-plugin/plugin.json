@@ -1,9 +1,0 @@
-{
-  "name": "atlassian",
-  "description": "Use Jira and Confluence from agent workflows.",
-  "author": {
-    "name": "Pascal Göllner"
-  },
-  "license": "MIT",
-  "keywords": ["jira", "confluence", "atlassian"]
-}

@@ -40,11 +40,11 @@ Some licenses limit use to a service or context. The Databricks License, for ins
 - the per-file mapping (upstream path to local path);
 - which files are original work under MIT.
 
-The plugin README's Credits section names the limit, so users know what they accept by installing. The `databricks` plugin (`databricks-core`, ported from `databricks/databricks-agent-skills` at commit `bf6d932`) is the model.
+The plugin README's Credits section names the limit, so users know what they accept by installing. The retired `databricks` plugin (`databricks-core`, ported from `databricks/databricks-agent-skills` at commit `bf6d932`, now in git history) was the model.
 
 This shape differs from the Apache-2.0 one in three ways. The upstream LICENSE sits beside MIT instead of being replaced. `NOTICE` states the limit in plain English. And the port removes cross-references to upstream skills that were not also ported, or the body would point at skills this marketplace lacks.
 
-The manifest `license:` (in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`) describes only the plugin's own work, so `databricks` declares `"license": "MIT"` though most of its bytes fall under the Databricks License. Do not change the field to the upstream license, and do not drop MIT because most of the plugin is vendored. `NOTICE` and `LICENSE-upstream` document the limit.
+The manifest `license:` (in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`) describes only the plugin's own work, so the retired `databricks` plugin declared `"license": "MIT"` though most of its bytes fell under the Databricks License. Do not change the field to the upstream license, and do not drop MIT because most of the plugin is vendored. `NOTICE` and `LICENSE-upstream` document the limit.
 
 ## Idea adaptation ("steal like an artist") is distinct from a verbatim port
 
@@ -62,4 +62,4 @@ The repo bans U+2014 and U+2013 (see [Repository conventions](/explanation/repo-
 4. A heading that splits title from subtitle, `## Title U+2014 Subtitle`, becomes a colon and space, as in `## Data Exploration: Use AI Tools`.
 5. A dash inside a fenced code block, typically a bash comment `# Label U+2014 Description`, becomes a colon and space, as in `# Unity Catalog: POSITIONAL arguments`.
 
-Periods, semicolons, parentheses, or a split sentence are fine where the context calls for them. Each port's `NOTICE` records the rules it applied, so a later diff against upstream can be repeated; `plugins/databricks/NOTICE` and `plugins/agent-system-management/NOTICE` show the wording. The right arrow (U+2192) and other punctuation the lint does not flag stay as they are.
+Periods, semicolons, parentheses, or a split sentence are fine where the context calls for them. Each port's `NOTICE` records the rules it applied, so a later diff against upstream can be repeated; `plugins/agent-system-management/NOTICE` shows the wording (as did `plugins/databricks/NOTICE` before its retirement). The right arrow (U+2192) and other punctuation the lint does not flag stay as they are.

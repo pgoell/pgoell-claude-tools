@@ -52,7 +52,6 @@ A git-URL entry was tried first (2026-11-22) and reached Claude Code only: Codex
 
 A port copies upstream files into this repository and records where they came from. The upstream license decides the paperwork: a `LICENSE`, a `NOTICE` that maps each copied file to its source and commit, and a Credits section in the plugin's README.
 
-- [`databricks`](../../plugins/databricks/NOTICE): `databricks-core` from databricks/databricks-agent-skills under the Databricks License, which allows use only in connection with Databricks services. The upstream license sits in `LICENSE-upstream` beside MIT. By installing the plugin you accept that limit for that skill.
 - [`diagrams`](../../plugins/diagrams/NOTICE): vendors the archify engine (MIT) and adapts design values from Cocoon AI's architecture diagram generator (MIT).
 - [`agent-system-management`](../../plugins/agent-system-management/NOTICE): `improving-instructions` and `capturing-session-learnings` from Anthropic's claude-md-management plugin, and `creating-skills`, with its eval viewer, from Anthropic's skill-creator skill, both Apache 2.0. Smaller parts of `creating-skills` adapt MIT skills by Matt Pocock, Jesse Vincent and swyx.
 - [`writing`](../../plugins/writing/NOTICE): the cases and protocol of the skill comparison in `judge/`, from Addy Osmani's Clarity, MIT. The rewrite and review routes of `ghostwrite` adapt Clarity's ideas in this repository's own words.

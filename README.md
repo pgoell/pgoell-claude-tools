@@ -1,6 +1,6 @@
 # pgoell-claude-tools
 
-A plugin marketplace for Claude Code, Codex, Cursor, Pi and Antigravity. Its plugins ship skills, output styles and hooks. Each skill lives in one directory that all runtimes share, so no skill is copied per runtime. The marketplace lists 24 plugins: 18 kept in this repository and 6 tracked from upstream repositories.
+A plugin marketplace for Claude Code, Codex, Cursor, Pi and Antigravity. Its plugins ship skills, output styles and hooks. Each skill lives in one directory that all runtimes share, so no skill is copied per runtime. The marketplace lists 22 plugins: 16 kept in this repository and 6 tracked from upstream repositories.
 
 ## Install
 
@@ -56,9 +56,7 @@ Skills run as `/<plugin>:<skill>`, for example `/research:research`. Start with 
 
 Work tools:
 
-- [atlassian](docs/reference/plugins/atlassian.md): Jira and Confluence.
 - [google-workspace](docs/reference/plugins/google-workspace.md): Gmail and Calendar through the `gws` CLI.
-- [databricks](docs/reference/plugins/databricks.md): Databricks CLI work and live docs lookups.
 
 Workflow:
 

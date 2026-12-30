@@ -2,12 +2,10 @@
 
 One page per plugin in the marketplace, in marketplace order. Each page names the plugin's skills (or its styles or hooks), the runtimes it ships to, where its source lives, and what setup it needs.
 
-- [atlassian](/reference/plugins/atlassian.md): Jira and Confluence for Atlassian Cloud
 - [google-workspace](/reference/plugins/google-workspace.md): Gmail and Calendar through the `gws` CLI
 - [research](/reference/plugins/research.md): research a topic and write a sourced report
 - [writing](/reference/plugins/writing.md): a ghostwriter that drafts for you and a coach that teaches you to write
 - [agent-system-management](/reference/plugins/agent-system-management.md): audit instruction files, capture session learnings, build skills
-- [databricks](/reference/plugins/databricks.md): Databricks CLI work and live docs lookups
 - [learning](/reference/plugins/learning.md): adaptive teaching, concept rebuilding and practice with durable records
 - [critique](/reference/plugins/critique.md): critique an idea from several independent angles
 - [presentations](/reference/plugins/presentations.md): design, build, edit and export slide decks, styled by presets

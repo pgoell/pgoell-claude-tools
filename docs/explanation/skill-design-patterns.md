@@ -12,7 +12,7 @@ These rules shape how skills split into plugins and how they share files. [Skill
 
 ## One skill per service, one plugin per product family
 
-Gmail and Calendar both sit under `google-workspace`; Jira and Confluence both sit under `atlassian`. A user installs a product family once and gets one skill per service in it.
+Gmail and Calendar both sit under `google-workspace` (as Jira and Confluence did under the retired `atlassian` plugin). A user installs a product family once and gets one skill per service in it.
 
 The `presentations` plugin follows the product-family rule. Its six skills (`designing-presentations`, `building-pptx-decks`, `creating-presentations`, `editing-presentations`, `exporting-presentations-to-pptx`, `extracting-presets`) are life-cycle phases of one product, a presentation, split so each phase triggers on its own.
 
@@ -46,7 +46,7 @@ When a skill's run would eat a lot of context (dozens of web pages, say), the in
 
 A folder under `plugins/<plugin>/` may have `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` but no entry in `.claude-plugin/marketplace.json` or `.agents/plugins/marketplace.json`. Use this shape for research notes, reference material, or future skill scaffolding that belongs in `plugins/` but cannot be installed yet. To bring a stub online, add a `skills/` folder with at least one `SKILL.md` and register it in both marketplaces. Going back (an installable plugin to a stub) means removing it from both marketplaces.
 
-No plugin holds this shape now. `databricks` held it from PR #53 until 0.3.0. Its `references/research/` folder (12 MB of Genie Code reverse-engineering notes, gitignored since 2026-05 to keep them off the public repo, so it exists only in local clones) survived the move to installable. It shows a second point: a plugin-level `references/` is a valid home for non-skill research even after the plugin ships skills, apart from per-skill `references/`. Never force-add that folder.
+No plugin holds this shape now. The retired `databricks` plugin held it from PR #53 until 0.3.0; its `references/research/` folder (gitignored since 2026-05 to keep it off the public repo) survived the move to installable. That history shows a second point: a plugin-level `references/` is a valid home for non-skill research even after the plugin ships skills, apart from per-skill `references/`.
 
 ## Sibling-skill reference sharing for thin variants (historical pattern, still valid)
 
