@@ -11,6 +11,6 @@ ln -sf ~/Code/pgoell-claude-tools/dotclaude/CLAUDE.md ~/.codex/AGENTS.md
 ln -sf ~/Code/pgoell-claude-tools/dotclaude/CLAUDE.md ~/.gemini/config/AGENTS.md
 ```
 
-This repo is public, so private sections (work accounts, hosts, credentials paths) go in `~/.claude/CLAUDE.private.md`. `CLAUDE.md` imports that file on its last line, and it stays out of git.
+This repo is public, so private or machine-local instructions (work accounts, hosts, credentials paths) stay out of git. `CLAUDE.md` does not ship a default `@~/.claude/CLAUDE.private.md` import; add it back if you ever need machine-local instructions.
 
 Hooks do not belong here. Put them in the [`guards`](../plugins/guards/) plugin.
