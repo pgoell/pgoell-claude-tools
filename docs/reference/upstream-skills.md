@@ -76,6 +76,8 @@ Every skill from the six plugins the marketplace points at by git URL (ponytail,
 | `/pstack:tdd`                                | [pstack](/reference/plugins/pstack.md)           | Write a failing test first, then the fix.                                                        |
 | `/pstack:benchmark-checklist`                | [pstack](/reference/plugins/pstack.md)           | Vet a performance number before reporting it.                                                    |
 | `/pstack:no-comments`                        | [pstack](/reference/plugins/pstack.md)           | Run the Comment Sicko subagent over the diff and act on its findings.                            |
+| `/pstack:no-prose`                           | [pstack](/reference/plugins/pstack.md)           | Replace enforceable agent-facing prose with code, types, lints or tests and ablate the rest.     |
+| `/pstack:reframe`                            | [pstack](/reference/plugins/pstack.md)           | Teach expert terminology for the problem, borrow from neighboring fields, and rewrite the brief. |
 | `/pstack:typescript-best-practices`          | [pstack](/reference/plugins/pstack.md)           | TypeScript guidance for any `.ts` or `.tsx` edit.                                                |
 | `/pstack:figure-it-out`                      | [pstack](/reference/plugins/pstack.md)           | Design an auditable playbook when no bundled one fits.                                           |
 | `/pstack:show-me-your-work`                  | [pstack](/reference/plugins/pstack.md)           | Log each decision of long work to a TSV.                                                         |

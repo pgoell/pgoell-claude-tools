@@ -2,12 +2,15 @@
 #MISE description="Mirror pstack from cursor/plugins into plugins/pstack at a commit (default: main) and refresh its manifests"
 set -euo pipefail
 
-# plugins/pstack is a mirror, not a port: every byte under it except
-# .codex-plugin/, .cursor-plugin/ and NOTICE comes from upstream's generated
-# Claude Code tree, harness/pstack/claude-code in cursor/plugins. Never edit
-# the mirrored files; re-run this task. It writes the Codex manifest (upstream
-# ships none), NOTICE with the commit, the version in
-# .claude-plugin/marketplace.json and AGENTS.md, and the Cursor manifests.
+# plugins/pstack is a mirror plus runtime adapters: every byte under it except
+# .codex-plugin/, .cursor-plugin/, rules/, docs/harness/{codex,antigravity}.md
+# and NOTICE comes from upstream's generated Claude Code tree,
+# harness/pstack/claude-code in cursor/plugins. Never edit the mirrored files;
+# re-run this task. It writes the Codex manifest (upstream ships none),
+# preserves the Codex and Antigravity harness adapters and rules, writes NOTICE
+# with the commit, updates the version and skill count in
+# .claude-plugin/marketplace.json and AGENTS.md, and refreshes the Cursor
+# manifests.
 #
 # Usage: mise run sync-pstack              mirror upstream main
 #        mise run sync-pstack -- <sha>     mirror one commit
@@ -30,12 +33,27 @@ src="$work/up/$SUBDIR"
   exit 1
 }
 
-find "$DEST" -mindepth 1 -maxdepth 1 ! -name .codex-plugin ! -name .cursor-plugin ! -name NOTICE \
+mkdir -p "$work/adapters"
+for adapter in codex.md antigravity.md; do
+  if [ -f "$DEST/docs/harness/$adapter" ]; then
+    cp -a "$DEST/docs/harness/$adapter" "$work/adapters/$adapter"
+  fi
+done
+
+find "$DEST" -mindepth 1 -maxdepth 1 ! -name .codex-plugin ! -name .cursor-plugin ! -name rules ! -name NOTICE \
   -exec rm -rf {} + 2>/dev/null || true
 mkdir -p "$DEST/.codex-plugin"
 cp -a "$src/." "$DEST/"
 
+mkdir -p "$DEST/docs/harness"
+for adapter in codex.md antigravity.md; do
+  if [ -f "$work/adapters/$adapter" ]; then
+    cp -a "$work/adapters/$adapter" "$DEST/docs/harness/$adapter"
+  fi
+done
+
 version="$(jq -r .version "$DEST/.claude-plugin/plugin.json")"
+extra_skills="$(( $(find "$DEST/skills" -mindepth 1 -maxdepth 1 -type d | wc -l) - 2 ))"
 
 jq --arg v "$version" '{
   name, version: $v, description, author, license, homepage, repository, keywords,
@@ -57,16 +75,18 @@ Path: $SUBDIR (generated upstream from pstack/)
 Commit: $sha
 License: MIT, Copyright (c) 2026 Lauren Tan (see LICENSE, copied verbatim)
 
-Every file in this folder except .codex-plugin/, .cursor-plugin/ and this
-NOTICE is a verbatim copy of that path at that commit, written by
-mise-tasks/sync-pstack. No text was changed: no dash substitution, no edits.
-.codex-plugin/plugin.json is generated from .claude-plugin/plugin.json.
+Every file in this folder except .codex-plugin/, .cursor-plugin/, rules/,
+docs/harness/codex.md, docs/harness/antigravity.md and this NOTICE is a
+verbatim copy of that path at that commit, written by mise-tasks/sync-pstack.
+No mirrored text was changed: no dash substitution, no edits.
+.codex-plugin/plugin.json is generated from .claude-plugin/plugin.json; the
+Codex and Antigravity adapters and rules/AGENTS.md are maintained in this repo.
 EOF
 
 tmp="$work/market.json"
 jq --arg v "$version" '(.plugins[] | select(.name == "pstack") | .version) = $v' \
   .claude-plugin/marketplace.json >"$tmp" && mv "$tmp" .claude-plugin/marketplace.json
-sed -i -E "s/^- \`pstack\` [0-9]+\.[0-9]+\.[0-9]+ \(mirror\)/- \`pstack\` $version (mirror)/" AGENTS.md
+sed -i -E "s/^- \`pstack\` [0-9]+\.[0-9]+\.[0-9]+ \(mirror\): .*/- \`pstack\` $version (mirror): \`poteto-mode\`, \`no-comments\`, and $extra_skills more/" AGENTS.md
 
 mise-tasks/sync-cursor-manifests
 echo "Mirrored pstack $version from $sha."
