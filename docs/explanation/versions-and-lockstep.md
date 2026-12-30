@@ -16,7 +16,7 @@ Any change to a plugin's skills, metadata, docs, hooks, agents, or tests bumps t
 
 The full set of sites:
 
-1. `.claude-plugin/plugin.json`, only when this file already declares a `version` field. The `atlassian` and `google-workspace` plugins leave it out on purpose, because Claude Code reads their version from `.claude-plugin/marketplace.json`.
+1. `.claude-plugin/plugin.json`, only when this file already declares a `version` field. The `google-workspace` plugin leaves it out on purpose (as the retired `atlassian` plugin did), because Claude Code reads its version from `.claude-plugin/marketplace.json`.
 2. `.codex-plugin/plugin.json`, always. Every Codex manifest in this repo declares `version`.
 3. The `version` field of the plugin's entry in `.claude-plugin/marketplace.json`.
 4. The plugin's line in the AGENTS.md "Current Plugins" list. CLAUDE.md is a symlink to AGENTS.md, so it updates with it.

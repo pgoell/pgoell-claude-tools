@@ -46,10 +46,7 @@ bunx skills add pgoell/pgoell-claude-tools --skill creating-diagrams -a codex -a
 
 ## What the CLI hides
 
-Two sets of skills are marked `internal` and do not show up by default:
-
-- The archived skills in `deprecated`, which are superseded or retired.
-- The `issue-loop` skills, which drive Claude Code sessions and run nowhere else.
+The `issue-loop` skills are marked `internal` and do not show up by default, because they drive Claude Code sessions and run nowhere else.
 
 To see them anyway, set `INSTALL_INTERNAL_SKILLS=1` before the command.
 

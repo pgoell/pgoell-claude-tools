@@ -6,36 +6,14 @@
 - A todo for me says what to open (a link), what to decide, and what my answer should look like. Spell out every rule letter, file line or run id it names; I have not read your working notes.
 - Before you hand me a step, check whether you can do it here: a key or token this machine can make (write it to the untracked env file, never into git), a push my `gh` token allows (`gh auth status` lists the scopes). Hand me only what needs my judgment, my accounts or my devices.
 
-## Writing style
-
-### Orwell's rules (1946)
-
-Govern prose: docs, PR text, messages. Never touch code or technical terms; swap in everyday words only where precision survives. Review docs, PR text and final reports against these rules before delivering.
-
-1. Never use a metaphor, simile or other figure of speech which you are used to seeing in print.
-2. Never use a long word where a short one will do.
-3. If it is possible to cut a word out, always cut it out.
-4. Never use the passive where you can use the active.
-5. Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent.
-6. Break any of these rules sooner than say anything outright barbarous.
-
-### Punctuation
-
-- Never use em-dashes (U+2014) or en-dashes (U+2013) in prose you write. Text you quote from a file, a command or a person stays as it is.
-- Never use the interpunct / middle dot (·) as a separator (e.g., "Engineer · Acme"). Use a comma, "at", a line break, or rephrase ("Engineer at Acme").
-- Never use hyphens (-) as sentence punctuation (e.g., " - " standing in for a comma or dash mid-sentence).
-- Rewrite with commas, periods, colons, semicolons, parentheses, or by splitting into separate sentences.
-- Hyphens in compound words (spec-driven, AI-assisted, two-week, 35-step) are hyphenation, not punctuation. Those stay.
-- Markdown horizontal rules (---) are structural, not punctuation. Those stay.
-
 ## Working tree hygiene
 
 - **Uncommitted changes in the working tree at session start are intentional.** Never `git checkout --` / `git restore --` / `git stash drop` them without first showing the diff and asking what to do. Treat them as work-in-progress until told otherwise; the safe defaults are "keep on master" or "carry onto the feature branch", not "revert".
 - Create git worktrees under `~/Code/.worktrees/<repo>/<name>`, never inside the repo (Claude Code then loads the repo's `CLAUDE.md` twice, once from the worktree and once from the folder above) and never as a sibling folder such as `~/Code/<repo>-<name>`. Remove a worktree when its branch is merged.
 
-## Upstream license verification
+## UI design
 
-When porting code from an upstream repo, verify the license by reading the LICENSE file directly. Do not infer the license from secondary signals such as CONTRIBUTING.md, DCO mentions, README badges, or agent-summary inferences; those can misclassify restricted or source-available licenses (e.g., the Databricks License, the Elastic License, Business Source License) as permissive. The license shape determines the entire attribution scaffolding (LICENSE file, NOTICE block, README Credits section, plugin-level vs verbatim-vendored license file), so getting it wrong at survey time cascades through the whole port.
+- Never use colored left-edge accent bars, left border highlights (`border-left`), or inset left `box-shadow` stripes on table rows, cards, callouts, or panels. Never.
 
 ## Simplicity first
 
@@ -54,10 +32,6 @@ When a repo's docs and its code disagree, follow the conventions in the code, ex
 ## Infrastructure as code
 
 Every change to infrastructure or a platform goes through code in a repo (Terraform, Databricks Asset Bundles, scripts), never by hand. If the user says to apply by hand for now, add a todo to codify it.
-
-## Personal AWS
-
-Terraform experiments live in `~/Code/aws-account/` (local-only repo, no GitHub remote). AWS CLI v2 at `~/.local/bin/aws`, profile `personal`, default region `eu-west-1`. See the repo's `CLAUDE.md` for conventions.
 
 ## Chrome MCP (browser automation)
 
@@ -89,17 +63,13 @@ session. Brief each one with the goal, what you have ruled out, the files to
 read and the form of the answer you need back. This permission does not ask for
 the costliest modes, such as a max-level review; ask before those.
 
-When I ask for a new thread, session or tab, start a Claude Code session in a
-new herdr tab of the current workspace (`herdr tab create --cwd <dir>`, then
-`herdr agent start <name> --kind claude --pane <pane> -- --model <model>`), not
-a subagent: only a session takes an exact model version and stays open for me
-to talk to. Ask when my words fit both.
+Outside T3 Code, when I ask for a new thread, session or tab, start a Claude
+Code session in a new herdr tab of the current workspace (`herdr tab create --cwd <dir>`,
+then `herdr agent start <name> --kind claude --pane <pane> -- --model <model>`),
+not a subagent: only a session takes an exact model version and stays open for
+me to talk to. Ask when my words fit both.
 
 To drive other Claude sessions through a list of GitHub issues, use the
 issue-loop plugin (`issue-loop:running-the-loop`). One implementer session at a
 time. Start it with `--permission-mode bypassPermissions`, the default in
 `loop.env`.
-
-Machine-local and private instructions live in this file, which is not versioned:
-
-@~/.claude/CLAUDE.private.md

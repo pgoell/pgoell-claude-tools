@@ -8,7 +8,7 @@ status: stable
 
 # Install in Antigravity
 
-Each supported plugin ships a generated `.antigravity-plugin/plugin.json` manifest (and `pstack` ships a root `plugin.json`), and `.agents/plugins.json` at the repository root registers `plugins/` for workspace discovery while excluding `deprecated` and Claude-Code-only plugins.
+Each supported plugin ships a generated `.antigravity-plugin/plugin.json` manifest (and `pstack` ships a root `plugin.json`), and `.agents/plugins.json` at the repository root registers `plugins/` for workspace discovery while excluding Claude-Code-only plugins.
 
 ## Install one plugin with agy
 

@@ -20,13 +20,12 @@ REPO_URL="https://github.com/pgoell/pgoell-claude-tools"
 
 # Local plugins not offered in Antigravity, or that carry their own root
 # plugin.json:
-#   deprecated    frozen archive of superseded skills
 #   prose-styles  Claude Code output styles; Antigravity has no equivalent
 #   guards        Claude Code PreToolUse hook; needs an Antigravity port first
 #   session-title Claude Code SessionStart title; Antigravity has no equivalent
 #   issue-loop    drives Claude Code sessions; Claude Code only
 #   pstack        mirrored upstream with its own root plugin.json
-EXCLUDE=" deprecated prose-styles guards session-title issue-loop pstack "
+EXCLUDE=" prose-styles guards session-title issue-loop pstack "
 
 status=0
 

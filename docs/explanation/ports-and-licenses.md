@@ -12,23 +12,23 @@ A port copies upstream files into this repository. The upstream license decides 
 
 ## Upstream-port attribution
 
-When a plugin ports a skill from a non-MIT upstream (such as Anthropic's Apache 2.0 `playground`), the plugin folder ships three files: `LICENSE` (this repo's MIT license), `NOTICE` (per-file upstream attribution and the original license), and a plugin `README.md` with a Credits section that links the source. The SKILL.md frontmatter drops upstream-only fields such as `license:`.
+When a plugin ports a skill from a non-MIT upstream (such as Anthropic's Apache 2.0 `agent-system-management` skills, or the retired `playground` plugin), the plugin folder ships three files: `LICENSE` (this repo's MIT license), `NOTICE` (per-file upstream attribution and the original license), and a plugin `README.md` with a Credits section that links the source. The SKILL.md frontmatter drops upstream-only fields such as `license:`.
 
-`NOTICE` records the upstream commit SHA. When the port fetches upstream content with `gh api`, it adds `?ref=<commit-sha>` so the fetch matches that SHA; without it the fetch reads the default branch, which may have moved. `plugins/playground/` is the model layout. `plugins/deprecated/` also ships `LICENSE`, `NOTICE` and a README Credits section for the archived `frontend-design` skill. Since deprecated 0.4.2 that `NOTICE` pins a commit of `anthropics/skills`, after its old link to `anthropics/claude-plugins` died. The same text also sat in `anthropics/claude-code` and `anthropics/claude-plugins-official`, but only `anthropics/skills` ships a `LICENSE.txt` (Apache 2.0) beside the skill, and the `LICENSE.md` of `claude-code` reserves all rights. The `LICENSE` file at the SHA picked the source.
+`NOTICE` records the upstream commit SHA. When the port fetches upstream content with `gh api`, it adds `?ref=<commit-sha>` so the fetch matches that SHA; without it the fetch reads the default branch, which may have moved. `plugins/agent-system-management/` is the live model layout (earlier examples `plugins/playground/` and `plugins/deprecated/` were retired and live in git history).
 
 The manifest `license:` says MIT, because the plugin's own additions (the SKILL.md changes, NOTICE, README) are MIT. The Apache-2.0 files stay under their own license, as `NOTICE` records.
 
 ## Upstream-port attribution, vendored-LICENSE variant
 
-A second Apache-2.0 shape vendors the upstream LICENSE verbatim at `plugins/<plugin>/LICENSE` and declares that license in the manifest, instead of laying MIT over it. The `terminal` plugin uses it: Apache-2.0 LICENSE from `mitsuhiko/agent-stuff`, manifest `"license": "Apache-2.0"`. Use it when the upstream license already allows redistribution with attribution and the plugin's own additions (such as inline command patterns that replace helper scripts) can go out under the same license. `NOTICE` still maps each file, and the README still needs Credits.
+A second Apache-2.0 shape vendors the upstream LICENSE verbatim at `plugins/<plugin>/LICENSE` and declares that license in the manifest, instead of laying MIT over it. The retired `terminal` plugin used it: Apache-2.0 LICENSE from `mitsuhiko/agent-stuff`, manifest `"license": "Apache-2.0"`. Use it when the upstream license already allows redistribution with attribution and the plugin's own additions (such as inline command patterns that replace helper scripts) can go out under the same license. `NOTICE` still maps each file, and the README still needs Credits.
 
-Pick the MIT overlay when you want the additions plainly under MIT (playground); pick the vendored LICENSE when one license across all files keeps attribution simpler (terminal). Both are valid; `NOTICE` says which one the port chose, so a later re-port can follow it.
+Pick the MIT overlay when you want the additions plainly under MIT (`agent-system-management`); pick the vendored LICENSE when one license across all files keeps attribution simpler (as `terminal` did in git history). Both are valid; `NOTICE` says which one the port chose, so a later re-port can follow it.
 
 ## Upstream with no declared license
 
 If the upstream declares no license (the GitHub API reports `license: null`, no `LICENSE` file), do not relicense it and do not refuse the port. Vendor it verbatim and say in `NOTICE` that it has no license: record the commit SHA, the author's publishing intent (for example "distributed via `npx skills add <user>/<repo>` for AI agent use, per its README"), and that all rights to the text stay with the author. Mechanical changes such as the dash substitution add no authorship.
 
-The live example is `plugins/deprecated/`: the archived `crafting-html` references come from ThariqS/html-effectiveness at commit `5d64f68`, which had no license, and its `NOTICE` says so. The `emil-design-eng` port was another case. It went away in 2026-10, after the upstream adopted MIT and became the external `emil` plugin; its old `NOTICE` text is in git history.
+Historical examples in git history include the retired `deprecated` plugin's `crafting-html` references (ThariqS/html-effectiveness at commit `5d64f68`) and the 2026-10 `emil-design-eng` port (replaced when upstream adopted MIT and became the external `emil` plugin).
 
 ## Upstream with restricted-license upstream (use-scope restriction)
 
@@ -40,11 +40,11 @@ Some licenses limit use to a service or context. The Databricks License, for ins
 - the per-file mapping (upstream path to local path);
 - which files are original work under MIT.
 
-The plugin README's Credits section names the limit, so users know what they accept by installing. The `databricks` plugin (`databricks-core`, ported from `databricks/databricks-agent-skills` at commit `bf6d932`) is the model.
+The plugin README's Credits section names the limit, so users know what they accept by installing. The retired `databricks` plugin (`databricks-core`, ported from `databricks/databricks-agent-skills` at commit `bf6d932`, now in git history) was the model.
 
 This shape differs from the Apache-2.0 one in three ways. The upstream LICENSE sits beside MIT instead of being replaced. `NOTICE` states the limit in plain English. And the port removes cross-references to upstream skills that were not also ported, or the body would point at skills this marketplace lacks.
 
-The manifest `license:` (in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`) describes only the plugin's own work, so `databricks` declares `"license": "MIT"` though most of its bytes fall under the Databricks License. Do not change the field to the upstream license, and do not drop MIT because most of the plugin is vendored. `NOTICE` and `LICENSE-upstream` document the limit.
+The manifest `license:` (in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`) describes only the plugin's own work, so the retired `databricks` plugin declared `"license": "MIT"` though most of its bytes fell under the Databricks License. Do not change the field to the upstream license, and do not drop MIT because most of the plugin is vendored. `NOTICE` and `LICENSE-upstream` document the limit.
 
 ## Idea adaptation ("steal like an artist") is distinct from a verbatim port
 
@@ -62,4 +62,4 @@ The repo bans U+2014 and U+2013 (see [Repository conventions](/explanation/repo-
 4. A heading that splits title from subtitle, `## Title U+2014 Subtitle`, becomes a colon and space, as in `## Data Exploration: Use AI Tools`.
 5. A dash inside a fenced code block, typically a bash comment `# Label U+2014 Description`, becomes a colon and space, as in `# Unity Catalog: POSITIONAL arguments`.
 
-Periods, semicolons, parentheses, or a split sentence are fine where the context calls for them. Each port's `NOTICE` records the rules it applied, so a later diff against upstream can be repeated; `plugins/playground/NOTICE` and `plugins/databricks/NOTICE` show the wording. The Anthropic `frontend-design` port (archived in `deprecated` since 0.4.0) records no such clause. Its `NOTICE` records that the upstream file at the pinned commit holds neither character, so no clause applies. The right arrow (U+2192) and other punctuation the lint does not flag stay as they are.
+Periods, semicolons, parentheses, or a split sentence are fine where the context calls for them. Each port's `NOTICE` records the rules it applied, so a later diff against upstream can be repeated; `plugins/agent-system-management/NOTICE` shows the wording (as did `plugins/databricks/NOTICE` before its retirement). The right arrow (U+2192) and other punctuation the lint does not flag stay as they are.

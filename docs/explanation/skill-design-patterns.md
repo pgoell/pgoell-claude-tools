@@ -12,11 +12,9 @@ These rules shape how skills split into plugins and how they share files. [Skill
 
 ## One skill per service, one plugin per product family
 
-Gmail and Calendar both sit under `google-workspace`; Jira and Confluence both sit under `atlassian`. A user installs a product family once and gets one skill per service in it.
+Gmail and Calendar both sit under `google-workspace` (as Jira and Confluence did under the retired `atlassian` plugin). A user installs a product family once and gets one skill per service in it.
 
 The `presentations` plugin follows the product-family rule. Its six skills (`designing-presentations`, `building-pptx-decks`, `creating-presentations`, `editing-presentations`, `exporting-presentations-to-pptx`, `extracting-presets`) are life-cycle phases of one product, a presentation, split so each phase triggers on its own.
-
-Terminal skills that depend on local Unix tools belong in the `terminal` plugin, so Windows users can skip them unless they use WSL.
 
 ## Model invocation and short descriptions
 
@@ -48,13 +46,13 @@ When a skill's run would eat a lot of context (dozens of web pages, say), the in
 
 A folder under `plugins/<plugin>/` may have `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` but no entry in `.claude-plugin/marketplace.json` or `.agents/plugins/marketplace.json`. Use this shape for research notes, reference material, or future skill scaffolding that belongs in `plugins/` but cannot be installed yet. To bring a stub online, add a `skills/` folder with at least one `SKILL.md` and register it in both marketplaces. Going back (an installable plugin to a stub) means removing it from both marketplaces.
 
-No plugin holds this shape now. `databricks` held it from PR #53 until 0.3.0. Its `references/research/` folder (12 MB of Genie Code reverse-engineering notes, gitignored since 2026-05 to keep them off the public repo, so it exists only in local clones) survived the move to installable. It shows a second point: a plugin-level `references/` is a valid home for non-skill research even after the plugin ships skills, apart from per-skill `references/`. Never force-add that folder.
+No plugin holds this shape now. The retired `databricks` plugin held it from PR #53 until 0.3.0; its `references/research/` folder (gitignored since 2026-05 to keep it off the public repo) survived the move to installable. That history shows a second point: a plugin-level `references/` is a valid home for non-skill research even after the plugin ships skills, apart from per-skill `references/`.
 
 ## Sibling-skill reference sharing for thin variants (historical pattern, still valid)
 
 A skill that is a thin variant of another in the same plugin may share the original's `references/` instead of copying them, by pointing every path at `../<sibling-skill>/references/<file>.md`.
 
-The first case was `workbench:copilot`, the human-in-the-loop variant of `workbench:autopilot` (steps 2 brainstorm and 3 spec stayed human-driven; steps 1 and 4 to 9 stayed autonomous). It shipped only `SKILL.md` and read autopilot's six shared docs (`profile-schema`, `example-project-profile`, `invariants`, `required-skills`, `claude-code-adapter`, `codex-adapter`) and the same `.workbench/autopilot.md` profile. Both retired into `workbench:pilot` at workbench 1.0.0, and pilot itself into the archive in 2026-10 (see [The deprecated archive](/explanation/the-deprecated-archive.md)), so this case no longer exists live.
+The first case was `workbench:copilot`, the human-in-the-loop variant of `workbench:autopilot` (steps 2 brainstorm and 3 spec stayed human-driven; steps 1 and 4 to 9 stayed autonomous). It shipped only `SKILL.md` and read autopilot's six shared docs (`profile-schema`, `example-project-profile`, `invariants`, `required-skills`, `claude-code-adapter`, `codex-adapter`) and the same `.workbench/autopilot.md` profile. Both retired into `workbench:pilot` at workbench 1.0.0, and pilot itself retired in 2026-10, so this case no longer exists live.
 
 One constraint makes it work: every shared path in the variant's `SKILL.md` carries the `../<sibling>/references/` prefix, because a bare `references/...` resolves against the variant's own folder. The variant may still ship its own `references/` for what it does not share; copilot shipped none, but the live case below does. Prefer a self-contained orchestration `SKILL.md` that runs on one read over a thin redirect to the sibling's `SKILL.md`: a redirect hides the content behind a cross-reference and breaks when the sibling renumbers its steps. Share only when the docs are truly the same infrastructure used the same way; copy into the variant only what must differ.
 

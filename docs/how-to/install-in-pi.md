@@ -8,7 +8,7 @@ status: stable
 
 # Install in Pi
 
-Root `package.json` declares this repository as a Pi package (`"keywords": ["pi-package"]`) and exposes the shared skills under `plugins/*/skills` (excluding `deprecated` and `issue-loop`).
+Root `package.json` declares this repository as a Pi package (`"keywords": ["pi-package"]`) and exposes the shared skills under `plugins/*/skills` (excluding `issue-loop`).
 
 ## Install the package
 

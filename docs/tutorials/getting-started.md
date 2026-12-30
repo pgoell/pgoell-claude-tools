@@ -18,7 +18,7 @@ Start Claude Code in any folder and type:
 /plugin marketplace add pgoell/pgoell-claude-tools
 ```
 
-Claude Code now knows the 25 plugins in this repository, but none is installed yet.
+Claude Code now knows the 22 plugins in this repository, but none is installed yet.
 
 ## Install one plugin
 
@@ -72,5 +72,5 @@ Cursor installs plugins from its own marketplace screens, not from a chat comman
 
 - [Skills at a glance](/reference/skills.md) lists every skill of this repo's plugins, and [Upstream skills at a glance](/reference/upstream-skills.md) those of the upstream plugins, each with the plugin that ships it.
 - [Plugins](/reference/plugins/index.md) has one page per plugin, with what it needs.
-- Some plugins need a CLI or an account first. Their setup guides are in [How-to guides](/how-to/index.md), for example [Set up the atlassian plugin](/how-to/set-up-atlassian.md).
+- Some plugins need a CLI or an account first. Their setup guides are in [How-to guides](/how-to/index.md), for example [Set up the google-workspace plugin](/how-to/set-up-google-workspace.md).
 - [Update plugins](/how-to/update-plugins.md) shows how to pick up new versions.

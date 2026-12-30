@@ -44,7 +44,7 @@ None of the entries pins a commit or a version. When you refresh the marketplace
 A git-URL entry was tried first (2026-11-22) and reached Claude Code only: Codex installs a git folder only when it holds a Codex manifest, and the skills CLI offers only local entries. A mirror reaches all four (Claude Code, Codex, Cursor, the skills CLI), and the owner asked that every entry support all of them. The cost:
 
 - The mirror lags upstream by up to a week, or until the sync pull request merges.
-- The bytes are upstream's, so this repo's text rules skip `plugins/pstack/`: file size, fan-out, dprint and typos exclude it, and the model-invocation check passes over it (most pstack skills are slash-command only). It still holds U+2014 dashes, accepted like the `deprecated` debt.
+- The bytes are upstream's, so this repo's text rules skip `plugins/pstack/`: file size, fan-out, dprint and typos exclude it, and the model-invocation check passes over it (most pstack skills are slash-command only). It still holds U+2014 dashes, accepted as upstream debt.
 - The version lockstep still applies. A sync pull request whose upstream changed files without a new version fails the version check, which is the cue to read the change.
 - The skills CLI and Codex copy skills only, so the `comment-sicko` and `poteto-agent` subagents exist only in Claude Code and Cursor.
 
@@ -52,13 +52,9 @@ A git-URL entry was tried first (2026-11-22) and reached Claude Code only: Codex
 
 A port copies upstream files into this repository and records where they came from. The upstream license decides the paperwork: a `LICENSE`, a `NOTICE` that maps each copied file to its source and commit, and a Credits section in the plugin's README.
 
-- [`playground`](../../plugins/playground/NOTICE): from Anthropic's playground plugin, Apache 2.0, with this repository's MIT license for its own additions.
-- [`terminal`](../../plugins/terminal/NOTICE): the tmux skill from Armin Ronacher's agent-stuff, Apache 2.0. The plugin ships the upstream license itself and declares Apache-2.0.
-- [`databricks`](../../plugins/databricks/NOTICE): `databricks-core` from databricks/databricks-agent-skills under the Databricks License, which allows use only in connection with Databricks services. The upstream license sits in `LICENSE-upstream` beside MIT. By installing the plugin you accept that limit for that skill.
 - [`diagrams`](../../plugins/diagrams/NOTICE): vendors the archify engine (MIT) and adapts design values from Cocoon AI's architecture diagram generator (MIT).
 - [`agent-system-management`](../../plugins/agent-system-management/NOTICE): `improving-instructions` and `capturing-session-learnings` from Anthropic's claude-md-management plugin, and `creating-skills`, with its eval viewer, from Anthropic's skill-creator skill, both Apache 2.0. Smaller parts of `creating-skills` adapt MIT skills by Matt Pocock, Jesse Vincent and swyx.
 - [`writing`](../../plugins/writing/NOTICE): the cases and protocol of the skill comparison in `judge/`, from Addy Osmani's Clarity, MIT. The rewrite and review routes of `ghostwrite` adapt Clarity's ideas in this repository's own words.
-- [`deprecated`](../../plugins/deprecated/NOTICE): carries the archived `frontend-design` skill, an Anthropic Apache 2.0 port, with its attribution, and the archived skills of the retired `workbench` plugin. Those were forked from Jesse Vincent's Superpowers 5.0.7, MIT. Their `crafting-html` reference examples come from Thariq Shihipar's html-effectiveness gallery (commit 5d64f68), which declared no license at that commit; the `NOTICE` states the author's publishing intent and that all rights stay with the author.
 
 Ports also replace em-dashes and en-dashes with other punctuation, and each `NOTICE` lists the substitutions made, so a later diff against upstream can be repeated.
 

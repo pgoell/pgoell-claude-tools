@@ -5,12 +5,6 @@
   },
   "plugins": [
     {
-      "name": "atlassian",
-      "source": "./plugins/atlassian",
-      "description": "Use Jira and Confluence from agent workflows.",
-      "version": "2.0.12"
-    },
-    {
       "name": "google-workspace",
       "source": "./plugins/google-workspace",
       "description": "Use Gmail and Calendar through gws.",
@@ -29,34 +23,10 @@
       "version": "3.2.1"
     },
     {
-      "name": "runtime-bridge",
-      "source": "./plugins/runtime-bridge",
-      "description": "Align Claude Code and Codex project configuration.",
-      "version": "0.2.2"
-    },
-    {
       "name": "agent-system-management",
       "source": "./plugins/agent-system-management",
       "description": "Audit AGENTS.md / CLAUDE.md, capture session learnings, and create Claude Code, Codex and Cursor skills.",
       "version": "0.7.17"
-    },
-    {
-      "name": "terminal",
-      "source": "./plugins/terminal",
-      "description": "Control interactive terminal programs through tmux.",
-      "version": "0.1.4"
-    },
-    {
-      "name": "playground",
-      "source": "./plugins/playground",
-      "description": "Generate interactive single-file HTML playgrounds with controls, live preview, and copy-out prompt for two-way feedback with the model.",
-      "version": "0.1.5"
-    },
-    {
-      "name": "databricks",
-      "source": "./plugins/databricks",
-      "description": "Databricks skills: databricks-core (CLI, auth, profiles, ported from databricks/databricks-agent-skills) and databricks-docs (live docs.databricks.com lookups via WebFetch).",
-      "version": "0.3.6"
     },
     {
       "name": "learning",
@@ -180,12 +150,6 @@
       "source": "./plugins/pstack",
       "description": "Lauren Tan's agent workflow skills, mirrored from Cursor's plugin repo: poteto-mode playbooks, no-comments with the Comment Sicko subagent, architect, interrogate, tdd, and 24 principle skills. Most run as slash commands only.",
       "version": "0.15.46"
-    },
-    {
-      "name": "deprecated",
-      "source": "./plugins/deprecated",
-      "description": "Archive of superseded and retired skills kept installable for old workflows; each skill names its replacement or says it retired.",
-      "version": "0.5.1"
     }
   ]
 }

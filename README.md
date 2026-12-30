@@ -1,6 +1,6 @@
 # pgoell-claude-tools
 
-A plugin marketplace for Claude Code, Codex, Cursor, Pi and Antigravity. Its plugins ship skills, output styles and hooks. Each skill lives in one directory that all runtimes share, so no skill is copied per runtime. The marketplace lists 28 plugins: 21 kept in this repository, 6 tracked from upstream repositories, and the `deprecated` archive of superseded skills, which the count includes.
+A plugin marketplace for Claude Code, Codex, Cursor, Pi and Antigravity. Its plugins ship skills, output styles and hooks. Each skill lives in one directory that all runtimes share, so no skill is copied per runtime. The marketplace lists 22 plugins: 16 kept in this repository and 6 tracked from upstream repositories.
 
 ## Install
 
@@ -56,18 +56,13 @@ Skills run as `/<plugin>:<skill>`, for example `/research:research`. Start with 
 
 Work tools:
 
-- [atlassian](docs/reference/plugins/atlassian.md): Jira and Confluence.
 - [google-workspace](docs/reference/plugins/google-workspace.md): Gmail and Calendar through the `gws` CLI.
-- [databricks](docs/reference/plugins/databricks.md): Databricks CLI work and live docs lookups.
-- [terminal](docs/reference/plugins/terminal.md): drive interactive terminal programs through tmux.
 
 Workflow:
 
 - [agent-system-management](docs/reference/plugins/agent-system-management.md): audit agent instructions, capture session learnings, create skills.
-- [runtime-bridge](docs/reference/plugins/runtime-bridge.md): align Claude Code and Codex project setup.
 - [research](docs/reference/plugins/research.md): research a topic and write a sourced report.
 - [critique](docs/reference/plugins/critique.md): critique an idea from several independent angles.
-- [playground](docs/reference/plugins/playground.md): single-file HTML playgrounds with live preview.
 - [structure](docs/reference/plugins/structure.md): cap file size and folder fan-out on commit, push, CI and edit, and set up import boundaries.
 
 Writing and learning:
@@ -104,10 +99,6 @@ Tracked from upstream, not vendored:
 Mirrored from upstream, synced weekly:
 
 - [pstack](docs/reference/plugins/pstack.md): Lauren Tan's agent workflow skills, among them `no-comments`.
-
-Archive:
-
-- [deprecated](docs/reference/plugins/deprecated.md): superseded skills kept for old workflows, each pointing at its replacement.
 
 ## Documentation
 
