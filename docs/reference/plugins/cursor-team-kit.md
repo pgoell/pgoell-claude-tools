@@ -1,20 +1,18 @@
 ---
 type: Reference
 title: The cursor-team-kit plugin
-description: The three Cursor Team Kit skills that pstack's playbooks call, tracked from upstream.
-tags: [plugin, cursor-team-kit, upstream, pstack, review]
+description: The three Cursor Team Kit skills that pstack's playbooks call, mirrored from upstream.
+tags: [plugin, cursor-team-kit, upstream, mirror, pstack, review]
 status: stable
 ---
 
 # cursor-team-kit
 
-The three skills that [pstack](/reference/plugins/pstack.md) names and does not ship. Upstream's plugin has 18 skills; this entry offers only these.
+The three skills that [pstack](/reference/plugins/pstack.md) calls and does not ship. Upstream's plugin has 18 skills; this mirror holds only these.
 
-**Runtimes:** Claude Code
+**Runtimes:** Claude Code, Codex, Cursor, Pi, Antigravity, and the skills CLI
 
-Not in Codex: the upstream ships a Cursor manifest only, so the Claude Code entry sets `strict: false` and supplies one. In Cursor, install the full plugin from Cursor's own marketplace. See [Runtimes](/reference/runtimes.md).
-
-**Source:** upstream, not vendored: tracks `cursor-team-kit/skills` in [cursor/plugins](https://github.com/cursor/plugins/tree/main/cursor-team-kit) `main` unpinned (MIT, copyright 2026 Cursor).
+**Source:** a mirror of three skills in [cursor/plugins](https://github.com/cursor/plugins/tree/main/cursor-team-kit) (MIT, copyright 2026 Cursor). `mise run sync-pstack` writes them together with the `pstack` mirror, every Monday. Never edit the mirrored files. Why a mirror: [External and vendored plugins](/explanation/external-and-vendored-plugins.md).
 
 **Setup:** None beyond install. In Claude Code the plugin adds about 140 tokens to every session.
 

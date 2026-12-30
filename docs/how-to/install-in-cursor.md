@@ -8,7 +8,7 @@ status: stable
 
 # Install in Cursor
 
-The repository is also a Cursor plugin marketplace: `.cursor-plugin/marketplace.json` at the root lists 12 plugins. Cursor offers `google-workspace`, `research`, `writing`, `agent-system-management`, `learning`, `critique`, `presentations`, `diagrams`, `news`, `insights`, `structure` and `pstack`. Why the other plugins are missing is in [Runtimes](/reference/runtimes.md).
+The repository is also a Cursor plugin marketplace: `.cursor-plugin/marketplace.json` at the root lists 13 plugins. Cursor offers `google-workspace`, `research`, `writing`, `agent-system-management`, `learning`, `critique`, `presentations`, `diagrams`, `news`, `insights`, `structure`, `pstack` and `cursor-team-kit`. Why the other plugins are missing is in [Runtimes](/reference/runtimes.md).
 
 Pick one of three ways.
 

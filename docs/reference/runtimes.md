@@ -34,7 +34,7 @@ Each runtime reads its own manifest or marketplace file: Claude Code reads `.cla
 | [unslop](/reference/plugins/unslop.md)                                   | yes         | no    | no     | no  | no          |
 | [evals](/reference/plugins/evals.md)                                     | yes         | yes   | no     | no  | no          |
 | [pstack](/reference/plugins/pstack.md)                                   | yes         | yes   | yes    | yes | yes         |
-| [cursor-team-kit](/reference/plugins/cursor-team-kit.md)                 | yes         | no    | no     | no  | no          |
+| [cursor-team-kit](/reference/plugins/cursor-team-kit.md)                 | yes         | yes   | yes    | yes | yes         |
 
 ## Why some are absent from Codex
 
@@ -42,7 +42,6 @@ Each runtime reads its own manifest or marketplace file: Claude Code reads `.cla
 - **prose-styles**: Codex has no output-style mechanism.
 - **guards** and **session-title**: their hooks use Claude Code's hook format.
 - **emil**, **vercel** and **unslop**: the upstream repos ship no plugin manifest at all.
-- **cursor-team-kit**: upstream ships a Cursor manifest only.
 
 ## Why some are absent from Cursor
 
@@ -52,7 +51,7 @@ The generator skips the plugins on its `EXCLUDE` list and every upstream entry.
 - **prose-styles**: Cursor has no output-style mechanism.
 - **guards**: its hook uses Claude Code's `PreToolUse` format; it would need a port to Cursor's `beforeShellExecution`.
 - **session-title**: it sets a Claude Code session title, which Cursor has no equivalent for.
-- **ponytail**, **emil**, **taste-skill**, **vercel**, **unslop**, **evals** and **cursor-team-kit**: upstream repos, with no local directory to carry a generated Cursor manifest.
+- **ponytail**, **emil**, **taste-skill**, **vercel**, **unslop** and **evals**: upstream repos, with no local directory to carry a generated Cursor manifest.
 
 ## Why some are absent from Pi
 
@@ -60,7 +59,7 @@ Root `package.json` exposes `./plugins/*/skills` and excludes `issue-loop`.
 
 - **issue-loop**: drives Claude Code sessions.
 - **prose-styles**, **guards** and **session-title**: ship no skills; their output styles and Claude Code hooks have no Pi extension port here.
-- **ponytail**, **emil**, **taste-skill**, **vercel**, **unslop**, **evals** and **cursor-team-kit**: upstream repos with no local directory under `plugins/`.
+- **ponytail**, **emil**, **taste-skill**, **vercel**, **unslop** and **evals**: upstream repos with no local directory under `plugins/`.
 
 ## Why some are absent from Antigravity
 
@@ -69,7 +68,7 @@ Root `package.json` exposes `./plugins/*/skills` and excludes `issue-loop`.
 - **issue-loop**: drives Claude Code sessions.
 - **prose-styles**: Antigravity has no output-style mechanism.
 - **guards** and **session-title**: their hooks use Claude Code's hook format rather than Antigravity's `hooks.json`.
-- **ponytail**, **emil**, **taste-skill**, **vercel**, **unslop**, **evals** and **cursor-team-kit**: upstream repos, with no local directory to carry a manifest.
+- **ponytail**, **emil**, **taste-skill**, **vercel**, **unslop** and **evals**: upstream repos, with no local directory to carry a manifest.
 
 ## The skills CLI
 

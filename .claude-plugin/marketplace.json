@@ -153,18 +153,9 @@
     },
     {
       "name": "cursor-team-kit",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/cursor/plugins.git",
-        "path": "cursor-team-kit/skills"
-      },
-      "description": "The three Cursor Team Kit skills that pstack calls: deslop, control-ui and control-cli. Tracked upstream, not vendored. Claude Code only.",
-      "strict": false,
-      "skills": [
-        "./deslop",
-        "./control-ui",
-        "./control-cli"
-      ]
+      "source": "./plugins/cursor-team-kit",
+      "description": "The three Cursor Team Kit skills that pstack's playbooks call, mirrored from Cursor's plugin repo: deslop, control-ui and control-cli.",
+      "version": "0.1.0"
     }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Mirror pstack from cursor/plugins into plugins/pstack at a commit (default: main) and refresh its manifests"
+#MISE description="Mirror pstack, and the cursor-team-kit skills it calls, from cursor/plugins at a commit (default: main) and refresh their manifests"
 set -euo pipefail
 
 # plugins/pstack is a mirror plus runtime adapters: every byte under it except
@@ -12,6 +12,10 @@ set -euo pipefail
 # .claude-plugin/marketplace.json and AGENTS.md, and refreshes the Cursor
 # manifests.
 #
+# plugins/cursor-team-kit mirrors only the skills in KIT_SKILLS, which the
+# pstack playbooks call and pstack does not ship. Its version is this repo's
+# own: a sync that changes a mirrored file bumps the patch number.
+#
 # Usage: mise run sync-pstack              mirror upstream main
 #        mise run sync-pstack -- <sha>     mirror one commit
 
@@ -19,12 +23,15 @@ REF="${1:-main}"
 REPO="https://github.com/cursor/plugins.git"
 SUBDIR="harness/pstack/claude-code"
 DEST="plugins/pstack"
+KIT_SUBDIR="cursor-team-kit"
+KIT="plugins/cursor-team-kit"
+KIT_SKILLS=(deslop control-ui control-cli)
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 git -c advice.detachedHead=false clone -q --filter=blob:none --no-checkout "$REPO" "$work/up"
-git -C "$work/up" sparse-checkout set --no-cone "/$SUBDIR/"
+git -C "$work/up" sparse-checkout set --no-cone "/$SUBDIR/" "/$KIT_SUBDIR/"
 git -C "$work/up" checkout -q "$REF"
 sha="$(git -C "$work/up" rev-parse HEAD)"
 src="$work/up/$SUBDIR"
@@ -88,5 +95,35 @@ jq --arg v "$version" '(.plugins[] | select(.name == "pstack") | .version) = $v'
   .claude-plugin/marketplace.json >"$tmp" && mv "$tmp" .claude-plugin/marketplace.json
 sed -i -E "s/^- \`pstack\` [0-9]+\.[0-9]+\.[0-9]+ \(mirror\): .*/- \`pstack\` $version (mirror): \`poteto-mode\`, \`no-comments\`, and $extra_skills more/" AGENTS.md
 
+rm -rf "$KIT/skills"
+mkdir -p "$KIT/skills"
+for skill in "${KIT_SKILLS[@]}"; do
+  cp -a "$work/up/$KIT_SUBDIR/skills/$skill" "$KIT/skills/$skill"
+done
+cp -a "$work/up/$KIT_SUBDIR/LICENSE" "$KIT/LICENSE"
+
+if [ -n "$(git status --porcelain -- "$KIT/skills" "$KIT/LICENSE")" ]; then
+  cat >"$KIT/NOTICE" <<EOF
+cursor-team-kit, mirrored in part from https://github.com/cursor/plugins
+Path: $KIT_SUBDIR (LICENSE and skills: ${KIT_SKILLS[*]})
+Commit: $sha
+License: MIT, Copyright (c) 2026 Cursor (see LICENSE, copied verbatim)
+
+LICENSE and every file under skills/ are verbatim copies, written by
+mise-tasks/sync-pstack. The manifests and README.md are maintained in this repo.
+EOF
+  old="$(git show "HEAD:$KIT/.claude-plugin/plugin.json" 2>/dev/null | jq -r .version || true)"
+  if [ -n "$old" ]; then
+    new="${old%.*}.$((${old##*.} + 1))"
+    for manifest in "$KIT/.claude-plugin/plugin.json" "$KIT/.codex-plugin/plugin.json"; do
+      jq --arg v "$new" '.version = $v' "$manifest" >"$tmp" && cat "$tmp" >"$manifest"
+    done
+    jq --arg v "$new" '(.plugins[] | select(.name == "cursor-team-kit") | .version) = $v' \
+      .claude-plugin/marketplace.json >"$tmp" && cat "$tmp" >.claude-plugin/marketplace.json
+    sed -i -E "s/^- \`cursor-team-kit\` [0-9.]+ /- \`cursor-team-kit\` $new /" AGENTS.md
+  fi
+fi
+
 mise-tasks/sync-cursor-manifests
+mise-tasks/sync-antigravity-manifests
 echo "Mirrored pstack $version from $sha."

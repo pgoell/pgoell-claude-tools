@@ -97,7 +97,7 @@ One line per plugin: name, version, skills. Descriptions live in `docs/reference
 - `unslop` upstream: `unslop` (Claude Code only)
 - `evals` upstream: `evals-start`, `eval-audit`, `error-discovery`, and 6 more
 - `pstack` 0.15.51 (mirror): `poteto-mode`, `no-comments`, and 58 more
-- `cursor-team-kit` upstream: `deslop`, `control-ui`, `control-cli` (Claude Code only)
+- `cursor-team-kit` 0.1.0 (mirror): `deslop`, `control-ui`, `control-cli`
 
 ## How to Develop a New Skill
 

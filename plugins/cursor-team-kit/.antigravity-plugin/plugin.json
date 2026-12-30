@@ -1,0 +1,11 @@
+{
+  "name": "cursor-team-kit",
+  "displayName": "Cursor Team Kit",
+  "version": "0.1.0",
+  "description": "The Cursor Team Kit skills that pstack's playbooks call: deslop for diff cleanup, control-ui and control-cli to drive an app and capture evidence.",
+  "author": {
+    "name": "Eric Zakariasson"
+  },
+  "homepage": "https://github.com/pgoell/pgoell-claude-tools/tree/master/plugins/cursor-team-kit",
+  "repository": "https://github.com/pgoell/pgoell-claude-tools"
+}
