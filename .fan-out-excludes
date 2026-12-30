@@ -10,7 +10,8 @@ docs/how-to
 docs/reference/plugins
 # one file per docs change, by design (docs/log.md)
 docs/log
-# mirrored upstream, written by mise-tasks/sync-pstack
+# mirrored upstream, written by mise-tasks/sync-pstack (fixed plugin layout)
+plugins/pstack
 plugins/pstack/**
 # one folder per eval case, a list by design
 plugins/issue-loop/evals

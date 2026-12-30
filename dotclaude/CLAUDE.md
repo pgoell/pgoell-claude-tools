@@ -73,3 +73,8 @@ To drive other Claude sessions through a list of GitHub issues, use the
 issue-loop plugin (`issue-loop:running-the-loop`). One implementer session at a
 time. Start it with `--permission-mode bypassPermissions`, the default in
 `loop.env`.
+
+When following any `pstack` skill in Codex or Antigravity, read that runtime's
+adapter once per session (`docs/harness/codex.md` or `docs/harness/antigravity.md`
+inside the installed `pstack` plugin) to map Cursor tool, subagent, model, and
+path names.
