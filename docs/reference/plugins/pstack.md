@@ -16,7 +16,7 @@ Upstream ships a Claude Code adapter (`docs/harness/claude-code.md`); this repo 
 
 **Source:** a mirror plus runtime adapters: `plugins/pstack/` copies [cursor/plugins](https://github.com/cursor/plugins) `harness/pstack/claude-code`, the Claude Code tree upstream generates from `pstack/` (MIT, copyright 2026 Lauren Tan). `mise run sync-pstack` writes it, adds the Codex manifest upstream lacks, preserves `docs/harness/codex.md`, `docs/harness/antigravity.md` and `rules/AGENTS.md`, and writes `NOTICE` with the commit. The `Sync pstack mirror` workflow runs the task every Monday and opens a pull request when upstream changed. Never edit the mirrored files. Why a mirror: [External and vendored plugins](/explanation/external-and-vendored-plugins.md).
 
-**Setup:** None beyond install. `/pstack:setup-pstack` picks the model and reasoning budget for each role. In Claude Code the plugin adds about 4,700 tokens to every session.
+**Setup:** Install [cursor-team-kit](/reference/plugins/cursor-team-kit.md) too: the playbooks call its `deslop`, `control-ui` and `control-cli` skills. `/pstack:setup-pstack` picks the model and reasoning budget for each role. In Claude Code the plugin adds about 4,700 tokens to every session.
 
 ## Skills
 

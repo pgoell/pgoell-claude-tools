@@ -16,18 +16,19 @@ A vendored plugin's files sit in this repository. Every change to it goes throug
 
 ## External plugins
 
-`ponytail`, `emil`, `taste-skill`, `vercel`, `unslop` and `evals` have no folder under `plugins/`. Their marketplace entries hold a git URL:
+`ponytail`, `emil`, `taste-skill`, `vercel`, `unslop`, `evals` and `cursor-team-kit` have no folder under `plugins/`. Their marketplace entries hold a git URL:
 
-| Plugin        | Upstream                                                                        | Runtimes              |
-| ------------- | ------------------------------------------------------------------------------- | --------------------- |
-| `ponytail`    | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)           | Claude Code and Codex |
-| `emil`        | [emilkowalski/skill](https://github.com/emilkowalski/skill)                     | Claude Code           |
-| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)                 | Claude Code and Codex |
-| `vercel`      | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)         | Claude Code           |
-| `unslop`      | [heydamir/unslop](https://github.com/heydamir/unslop)                           | Claude Code           |
-| `evals`       | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | Claude Code and Codex |
+| Plugin            | Upstream                                                                        | Runtimes              |
+| ----------------- | ------------------------------------------------------------------------------- | --------------------- |
+| `ponytail`        | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)           | Claude Code and Codex |
+| `emil`            | [emilkowalski/skill](https://github.com/emilkowalski/skill)                     | Claude Code           |
+| `taste-skill`     | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)                 | Claude Code and Codex |
+| `vercel`          | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)         | Claude Code           |
+| `unslop`          | [heydamir/unslop](https://github.com/heydamir/unslop)                           | Claude Code           |
+| `evals`           | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | Claude Code and Codex |
+| `cursor-team-kit` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/cursor-team-kit)   | Claude Code           |
 
-The first four are MIT licensed; `unslop` is CC BY 4.0, whose credit stays in the upstream files this repo links to; `evals` is Apache 2.0. This shape fits when an upstream is permissive and you want its whole surface (skills, commands, hooks) as its author ships it, not a copy of the skill text.
+The first four are MIT licensed; `unslop` is CC BY 4.0, whose credit stays in the upstream files this repo links to; `evals` is Apache 2.0; `cursor-team-kit` is MIT. This shape fits when an upstream is permissive and you want its whole surface (skills, commands, hooks) as its author ships it, not a copy of the skill text.
 
 None of the entries pins a commit or a version. When you refresh the marketplace you get whatever the upstream's `main` holds that day. That has three consequences:
 
@@ -36,6 +37,8 @@ None of the entries pins a commit or a version. When you refresh the marketplace
 - This repository's rules (the dash lint, the version lockstep, the frontmatter checks) do not cover upstream files, because none are copied here.
 
 `emil`, `vercel` and `unslop` are Claude Code only: they ship no plugin manifest at all. `taste-skill` shipped no Codex manifest when it was added; upstream added one on 2026-10-13, and the Codex marketplace has listed it since 2026-10-18.
+
+`cursor-team-kit` takes three skills of a larger upstream plugin, because `pstack` names them and does not ship them. They cannot go into the `pstack` mirror: a change there needs a version above upstream's, which the next sync would undo. The entry points `git-subdir` at upstream's `skills/` folder and lists the three. With the path one level up, Claude Code loads all 18 skills, because the `skills` list adds to the default `skills/` folder and does not replace it.
 
 ## Synced mirrors
 

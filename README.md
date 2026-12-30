@@ -95,6 +95,7 @@ Tracked from upstream, not vendored:
 - [vercel](docs/reference/plugins/vercel.md): Vercel's React, Next.js and deploy skills.
 - [unslop](docs/reference/plugins/unslop.md): takes the AI look out of an existing screen.
 - [evals](docs/reference/plugins/evals.md): Shreya Shankar and Hamel Husain's skills for product evals.
+- [cursor-team-kit](docs/reference/plugins/cursor-team-kit.md): the three Cursor Team Kit skills that `pstack` calls.
 
 Mirrored from upstream, synced weekly:
 
