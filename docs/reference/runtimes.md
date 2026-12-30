@@ -34,6 +34,7 @@ Each runtime reads its own manifest or marketplace file: Claude Code reads `.cla
 | [unslop](/reference/plugins/unslop.md)                                   | yes         | no    | no     | no  | no          |
 | [evals](/reference/plugins/evals.md)                                     | yes         | yes   | no     | no  | no          |
 | [pstack](/reference/plugins/pstack.md)                                   | yes         | yes   | yes    | yes | yes         |
+| [cursor-team-kit](/reference/plugins/cursor-team-kit.md)                 | yes         | yes   | yes    | yes | yes         |
 
 ## Why some are absent from Codex
 

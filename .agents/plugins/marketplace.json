@@ -243,6 +243,22 @@
         "displayName": "pstack",
         "shortDescription": "Lauren Tan's agent workflows, no-comments and principle skills"
       }
+    },
+    {
+      "name": "cursor-team-kit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cursor-team-kit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools",
+      "interface": {
+        "displayName": "Cursor Team Kit",
+        "shortDescription": "Diff cleanup and app-driving skills that pstack calls"
+      }
     }
   ]
 }

@@ -48,6 +48,8 @@ A git-URL entry was tried first (2026-11-22) and reached Claude Code only: Codex
 - The version lockstep still applies. A sync pull request whose upstream changed files without a new version fails the version check, which is the cue to read the change.
 - The skills CLI and Codex copy skills only, so the `comment-sicko` and `poteto-agent` subagents exist only in Claude Code and Cursor.
 
+`cursor-team-kit` is the second mirror, written by the same task and at the same commit. It holds only the three skills the `pstack` playbooks call (`deslop`, `control-ui`, `control-cli`), out of upstream's 18. They do not go into `plugins/pstack/`, because a change there needs a version above upstream's, which the next sync would undo. The mirror has its own version, and a sync that changes one of its files bumps the patch number.
+
 ## Ports with attribution
 
 A port copies upstream files into this repository and records where they came from. The upstream license decides the paperwork: a `LICENSE`, a `NOTICE` that maps each copied file to its source and commit, and a Credits section in the plugin's README.

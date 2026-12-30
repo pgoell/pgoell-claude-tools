@@ -99,6 +99,7 @@ Tracked from upstream, not vendored:
 Mirrored from upstream, synced weekly:
 
 - [pstack](docs/reference/plugins/pstack.md): Lauren Tan's agent workflow skills, among them `no-comments`.
+- [cursor-team-kit](docs/reference/plugins/cursor-team-kit.md): the three Cursor Team Kit skills that `pstack` calls.
 
 ## Documentation
 

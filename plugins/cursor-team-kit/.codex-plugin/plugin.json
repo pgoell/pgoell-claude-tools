@@ -1,0 +1,32 @@
+{
+  "name": "cursor-team-kit",
+  "version": "0.1.0",
+  "description": "The Cursor Team Kit skills that pstack's playbooks call: deslop for diff cleanup, control-ui and control-cli to drive an app and capture evidence.",
+  "author": {
+    "name": "Eric Zakariasson"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cursor-team-kit",
+    "pstack",
+    "deslop",
+    "control-ui",
+    "control-cli"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cursor Team Kit",
+    "shortDescription": "Diff cleanup and app-driving skills that pstack calls",
+    "longDescription": "Three skills from Cursor's team kit. deslop removes needless comments, defensive checks and casts from a branch's diff. control-ui drives a local web, IDE or Electron UI. control-cli drives a CLI or TUI in a terminal session.",
+    "developerName": "Eric Zakariasson",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $deslop on my diff"
+    ],
+    "screenshots": []
+  }
+}

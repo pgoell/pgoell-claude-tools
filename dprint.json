@@ -6,7 +6,8 @@
     "mise.lock",
     ".github/cursor-validate/**",
     "plugins/diagrams/skills/creating-diagrams/engine/**",
-    "plugins/pstack/**"
+    "plugins/pstack/**",
+    "plugins/cursor-team-kit/skills/**"
   ],
   "plugins": [
     "https://plugins.dprint.dev/json-0.23.0.wasm",

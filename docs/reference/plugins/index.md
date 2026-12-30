@@ -23,4 +23,5 @@ One page per plugin in the marketplace, in marketplace order. Each page names th
 - [unslop](/reference/plugins/unslop.md): takes the AI look out of an existing screen, tracked from upstream
 - [evals](/reference/plugins/evals.md): product evals from trace review to judge validation, tracked from upstream
 - [pstack](/reference/plugins/pstack.md): Lauren Tan's agent workflow skills, mirrored from upstream
+- [cursor-team-kit](/reference/plugins/cursor-team-kit.md): the three Cursor Team Kit skills that pstack calls, mirrored from upstream
 - [taste-skill](/reference/plugins/taste-skill.md): frontend design against generic UI, tracked from upstream

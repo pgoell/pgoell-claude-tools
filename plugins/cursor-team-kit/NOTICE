@@ -1,0 +1,7 @@
+cursor-team-kit, mirrored in part from https://github.com/cursor/plugins
+Path: cursor-team-kit (LICENSE and skills: deslop control-ui control-cli)
+Commit: af458a9b16b38f5777f6961c27cd628910380dfa
+License: MIT, Copyright (c) 2026 Cursor (see LICENSE, copied verbatim)
+
+LICENSE and every file under skills/ are verbatim copies, written by
+mise-tasks/sync-pstack. The manifests and README.md are maintained in this repo.
